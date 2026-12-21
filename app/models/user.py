@@ -25,6 +25,7 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    is_active: Mapped[bool] = mapped_column(default=True, server_default=text("true"))
 
     memberships: Mapped[list["Membership"]] = relationship(
         back_populates="user",
